@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 4 - Student Registration</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student Registration</h1>
+        <p class="subtitle">Complete your registration below.</p>
+
+        <form id="registrationForm" action="/register" method="POST">
+
+            <h2>Personal Details</h2>
+
+            <label>Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name">
+            <small id="nameError" class="error"></small>
+
+            <label>Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email">
+            <small id="emailError" class="error"></small>
+
+            <label>Phone Number</label>
+            <input type="text" id="phone" name="phone" maxlength="10" placeholder="10-digit mobile number">
+            <small id="phoneError" class="error"></small>
+
+            <label>Select Course</label>
+            <select id="course" name="course">
+                <option value="">Choose a course</option>
+                <option>Full Stack Development</option>
+                <option>Python Programming</option>
+                <option>Java Programming</option>
+                <option>Web Development</option>
+            </select>
+            <small id="courseError" class="error"></small>
+
+            <h2>Education Details</h2>
+
+            <div id="educationContainer">
+
+                <div class="education-row">
+                    <label>Qualification</label>
+                    <input type="text" name="qualification" placeholder="e.g. BSc Computer Science">
+
+                    <label>Institution</label>
+                    <input type="text" name="institution" placeholder="College or school name">
+
+                    <label>Passing Year</label>
+                    <input type="number" name="year" placeholder="e.g. 2026">
+                </div>
+
+            </div>
+
+            <button type="button" id="addEducation" class="add-btn">
+                + Add More Education
+            </button>
+
+            <small id="educationError" class="error"></small>
+
+            <div class="buttons">
+                <button type="button" id="previewBtn">Preview Details</button>
+                <button type="submit">Submit Registration</button>
+            </div>
+
+        </form>
+
+        <div id="previewSection" class="preview" style="display: none;">
+            <h2>Registration Preview</h2>
+            <div id="previewContent"></div>
+            <button type="button" id="editBtn">Edit Details</button>
+            <button type="button" id="confirmBtn">Continue to Submit</button>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const educationContainer = document.getElementById("educationContainer");
+
+        // Add dynamic education fields
+        document.getElementById("addEducation").addEventListener("click", function () {
+            const row = document.createElement("div");
+            row.className = "education-row";
+
+            row.innerHTML = `
+                <hr>
+                <label>Qualification</label>
+                <input type="text" name="qualification" placeholder="Enter qualification">
+
+                <label>Institution</label>
+                <input type="text" name="institution" placeholder="Enter institution">
+
+                <label>Passing Year</label>
+                <input type="number" name="year" placeholder="Enter passing year">
+
+                <button type="button" class="remove-btn">Remove</button>
+            `;
+
+            educationContainer.appendChild(row);
+        });
+
+        // Remove education fields
+        educationContainer.addEventListener("click", function (event) {
+            if (event.target.classList.contains("remove-btn")) {
+                event.target.closest(".education-row").remove();
+            }
+        });
+
+        // Clear error message
+        function clearErrors() {
+            document.querySelectorAll(".error").forEach(error => {
+                error.textContent = "";
+            });
+        }
+
+        // Validate form
+        function validateForm() {
+            clearErrors();
+
+            let valid = true;
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const course = document.getElementById("course").value;
+
+            if (name.length < 3) {
+                document.getElementById("nameError").textContent =
+                    "Name must contain at least 3 characters.";
+                valid = false;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById("emailError").textContent =
+                    "Enter a valid email address.";
+                valid = false;
+            }
+
+            if (!/^[0-9]{10}$/.test(phone)) {
+                document.getElementById("phoneError").textContent =
+                    "Enter a valid 10-digit phone number.";
+                valid = false;
+            }
+
+            if (!course) {
+                document.getElementById("courseError").textContent =
+                    "Please select a course.";
+                valid = false;
+            }
+
+            const qualifications = document.querySelectorAll(
+                'input[name="qualification"]'
+            );
+
+            const institutions = document.querySelectorAll(
+                'input[name="institution"]'
+            );
+
+            const years = document.querySelectorAll(
+                'input[name="year"]'
+            );
+
+            let educationValid = true;
+
+            qualifications.forEach((input, index) => {
+                if (
+                    !input.value.trim() ||
+                    !institutions[index].value.trim() ||
+                    !years[index].value.trim()
+                ) {
+                    educationValid = false;
+                }
+            });
+
+            if (!educationValid) {
+                document.getElementById("educationError").textContent =
+                    "Complete all education fields.";
+                valid = false;
+            }
+
+            return valid;
+        }
+
+        // Preview details
+        document.getElementById("previewBtn").addEventListener("click", function () {
+            if (!validateForm()) {
+                return;
+            }
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const phone = document.getElementById("phone").value;
+            const course = document.getElementById("course").value;
+
+            const qualifications = document.querySelectorAll(
+                'input[name="qualification"]'
+            );
+
+            const institutions = document.querySelectorAll(
+                'input[name="institution"]'
+            );
+
+            const years = document.querySelectorAll(
+                'input[name="year"]'
+            );
+
+            let educationHTML = "";
+
+            qualifications.forEach((input, index) => {
+                educationHTML += `
+                    <p><strong>Qualification:</strong> ${input.value}</p>
+                    <p><strong>Institution:</strong> ${institutions[index].value}</p>
+                    <p><strong>Passing Year:</strong> ${years[index].value}</p>
+                    <hr>
+                `;
+            });
+
+            document.getElementById("previewContent").innerHTML = `
+                <p><strong>Name:</strong> ${name}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Phone:</strong> ${phone}</p>
+                <p><strong>Course:</strong> ${course}</p>
+                <h3>Education</h3>
+                ${educationHTML}
+            `;
+
+            form.style.display = "none";
+            document.getElementById("previewSection").style.display = "block";
+        });
+
+        // Go back to edit
+        document.getElementById("editBtn").addEventListener("click", function () {
+            document.getElementById("previewSection").style.display = "none";
+            form.style.display = "block";
+        });
+
+        // Confirm and submit
+        document.getElementById("confirmBtn").addEventListener("click", function () {
+            form.requestSubmit();
+        });
+
+        // Real-time validation
+        document.getElementById("name").addEventListener("input", function () {
+            document.getElementById("nameError").textContent =
+                this.value.trim().length >= 3
+                    ? ""
+                    : "Name must contain at least 3 characters.";
+        });
+
+        document.getElementById("phone").addEventListener("input", function () {
+            document.getElementById("phoneError").textContent =
+                /^[0-9]{10}$/.test(this.value)
+                    ? ""
+                    : "Enter a valid 10-digit phone number.";
+        });
+
+        form.addEventListener("submit", function (event) {
+            if (!validateForm()) {
+                event.preventDefault();
+            }
+        });
+    </script>
+
+</body>
+</html>

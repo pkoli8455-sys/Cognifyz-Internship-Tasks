@@ -1,0 +1,345 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263238;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #263b80;
+}
+
+.logo span {
+    color: #f08a45;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #f08a45;
+}
+
+/* Main Section */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 60px 8%;
+}
+
+/* Hero Content */
+.hero-content {
+    flex: 1;
+    animation: slideIn 0.8s ease;
+}
+
+.tag {
+    display: inline-block;
+    color: #e47c37;
+    background: #fff0e5;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 25px 0;
+    color: #263b80;
+}
+
+.hero-content h1 span {
+    color: #f08a45;
+}
+
+.hero-content > p {
+    color: #687078;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.features {
+    display: flex;
+    gap: 30px;
+    margin-top: 35px;
+}
+
+.feature h3 {
+    color: #263b80;
+    margin-bottom: 8px;
+}
+
+.feature p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Registration Card */
+.form-card {
+    width: 420px;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(38, 59, 128, 0.12);
+    animation: slideUp 0.8s ease;
+}
+
+.form-card h2 {
+    color: #263b80;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.form-subtitle {
+    color: #888;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 17px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce1ec;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    border-color: #5269bd;
+    box-shadow: 0 0 0 3px rgba(82, 105, 189, 0.12);
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 8px;
+    background: #263b80;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+button:hover {
+    background: #f08a45;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(240, 138, 69, 0.25);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 22px;
+    background: white;
+    color: #777;
+    font-size: 13px;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet Responsive Design */
+@media (max-width: 992px) {
+    .hero {
+        flex-direction: column;
+        padding: 50px 6%;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-content > p {
+        margin: auto;
+    }
+
+    .features {
+        justify-content: center;
+    }
+
+    .form-card {
+        width: 100%;
+        max-width: 500px;
+    }
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 35px 5%;
+        gap: 35px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .features {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-card {
+        padding: 25px 20px;
+    }
+}
+/* Success Page */
+.success-container {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.success-card {
+    background: white;
+    width: 100%;
+    max-width: 550px;
+    padding: 40px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(38, 59, 128, 0.12);
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e2f8e9;
+    color: #20a45b;
+    font-size: 40px;
+    line-height: 65px;
+}
+
+.success-card h1 {
+    color: #263b80;
+    margin-bottom: 12px;
+}
+
+.success-message {
+    color: #777;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.student-details {
+    background: #f4f6fb;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.student-details h2 {
+    color: #263b80;
+    margin-bottom: 15px;
+}
+
+.student-details p {
+    margin: 12px 0;
+    color: #555;
+    overflow-wrap: anywhere;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: #263b80;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #f08a45;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    .success-card {
+        padding: 25px 18px;
+    }
+}

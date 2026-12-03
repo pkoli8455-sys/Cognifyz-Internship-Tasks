@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful | EduConnect</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Edu<span>Connect</span></div>
+    </header>
+
+    <main class="success-container">
+
+        <div class="success-card">
+
+            <div class="success-icon">✓</div>
+
+            <h1>Registration Successful!</h1>
+
+            <p class="success-message">
+                Welcome to EduConnect! Your registration has been completed successfully.
+            </p>
+
+            <div class="student-details">
+                <h2>Student Details</h2>
+
+                <p><strong>Name:</strong> <%= student.name %></p>
+                <p><strong>Email:</strong> <%= student.email %></p>
+                <p><strong>Phone:</strong> <%= student.phone %></p>
+                <p><strong>Course:</strong> <%= student.course %></p>
+            </div>
+
+            <a href="/" class="back-button">Back to Home</a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 EduConnect. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

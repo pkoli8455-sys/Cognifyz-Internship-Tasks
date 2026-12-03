@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div style="text-align: center;">
+            <h1>🎉 Registration Successful!</h1>
+            <p class="subtitle">Your details have been submitted successfully.</p>
+        </div>
+
+        <h2>Personal Details</h2>
+
+        <p><strong>Name:</strong> <%= student.name %></p>
+        <p><strong>Email:</strong> <%= student.email %></p>
+        <p><strong>Phone:</strong> <%= student.phone %></p>
+        <p><strong>Course:</strong> <%= student.course %></p>
+
+        <h2>Education Details</h2>
+
+        <% student.education.forEach(function(item) { %>
+            <div class="education-row">
+                <p><strong>Qualification:</strong> <%= item.qualification %></p>
+                <p><strong>Institution:</strong> <%= item.institution %></p>
+                <p><strong>Passing Year:</strong> <%= item.year %></p>
+            </div>
+        <% }); %>
+
+        <div style="text-align: center;">
+            <a href="/" style="text-decoration: none;">
+                <button type="button">Back to Registration</button>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
